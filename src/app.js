@@ -6,7 +6,30 @@ const taskCategorySelect = document.getElementById("task-category");
 const taskList = document.getElementById("task-list");
 const searchInput = document.getElementById("search-input");
 
-let tasks = [...initialTasks];
+const STORAGE_KEY = "taskboard.tasks";
+
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      return JSON.parse(saved);
+    }
+  } catch (error) {
+    console.error("Failed to load saved tasks, falling back to seeds.", error);
+  }
+
+  return [...initialTasks];
+}
+
+function saveTasks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  } catch (error) {
+    console.error("Failed to save tasks.", error);
+  }
+}
+
+let tasks = loadTasks();
 let searchTerm = "";
 
 function renderTasks() {
@@ -65,6 +88,7 @@ function addTask(title, category) {
   };
 
   tasks.unshift(newTask);
+  saveTasks();
   renderTasks();
 }
 
@@ -75,11 +99,13 @@ function toggleTask(taskId) {
       : task
   );
 
+  saveTasks();
   renderTasks();
 }
 
 function deleteTask(taskId) {
   tasks = tasks.filter((task) => task.id !== taskId);
+  saveTasks();
   renderTasks();
 }
 
