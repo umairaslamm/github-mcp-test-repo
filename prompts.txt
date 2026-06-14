@@ -1,2 +1,0 @@
-Use GitHub MCP to inspect issue #1 in umairaslamm/github-mcp-test-repo and the local clone is available inside the github-mcp-test-repo folder. You can use filesystem mcp tools to inspect if you need. Summarize the feature request clearly. Then identify local files likely need to change. Finally, propose a safe git branch name for the implementation. Do not edit anything yet.
-
