@@ -39,6 +39,14 @@ function renderTasks() {
 
   taskList.innerHTML = "";
 
+  if (filteredTasks.length === 0 && searchTerm.trim() !== "") {
+    const emptyState = document.createElement("li");
+    emptyState.className = "empty-state";
+    emptyState.textContent = "No tasks match your search.";
+    taskList.appendChild(emptyState);
+    return;
+  }
+
   filteredTasks.forEach((task) => {
     const li = document.createElement("li");
     li.className = "task-item";
