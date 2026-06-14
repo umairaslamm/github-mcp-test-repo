@@ -6,18 +6,7 @@ const taskCategorySelect = document.getElementById("task-category");
 const taskList = document.getElementById("task-list");
 const searchInput = document.getElementById("search-input");
 
-const STORAGE_KEY = "tasks";
-
-function loadTasks() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  return saved ? JSON.parse(saved) : [...initialTasks];
-}
-
-function saveTasks() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-}
-
-let tasks = loadTasks();
+let tasks = [...initialTasks];
 let searchTerm = "";
 
 function renderTasks() {
@@ -76,7 +65,6 @@ function addTask(title, category) {
   };
 
   tasks.unshift(newTask);
-  saveTasks();
   renderTasks();
 }
 
@@ -87,13 +75,11 @@ function toggleTask(taskId) {
       : task
   );
 
-  saveTasks();
   renderTasks();
 }
 
 function deleteTask(taskId) {
   tasks = tasks.filter((task) => task.id !== taskId);
-  saveTasks();
   renderTasks();
 }
 
